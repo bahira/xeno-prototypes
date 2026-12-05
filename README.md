@@ -36,6 +36,20 @@ run exactly:
 
 Throughput is machine-specific (#1 6.00x here vs 1.69x on the 8-core run).
 
+Re-checked here (WSL Ubuntu, 2 cores, gcc 13.3): **all ten** build and run,
+including #8 on its POSIX path. The deterministic outputs match exactly:
+
+```
+#1 8.68x (scalar 0.91 vs AVX2 7.93 GB/s), memcmp OK   #2 75.05%, AllReduce 0.31x
+#3 20/20, 46.4 -> 169.0 dB                            #4 55.96 -> 31.34%, memcmp OK
+#5 54.4 -> 93.8% recovery                             #6 60.53%, 151.1 dB, 100%
+#7 0/10 vs 10/10 recall                              #8 200/2048 pages, memcmp OK
+#9 73.00%, memcmp OK                                 #10 38.09%, memcmp OK
+```
+
+#2's AllReduce is a loss at 0.31x here (the README reports 0.74x on 10GbE):
+it depends on the network model, and it is a loss in both.
+
 ## Build
 
 ```bash
